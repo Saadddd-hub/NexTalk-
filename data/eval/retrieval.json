@@ -1,0 +1,7 @@
+[
+  { "question": "What are your opening hours?", "expectedChunk": "hours" },
+  { "question": "How much does an online shop cost?", "expectedChunk": "pricing" },
+  { "question": "How long does a brochure website take to build?", "expectedChunk": "process-and-timelines" },
+  { "question": "Do you accept credit cards and what is the deposit?", "expectedChunk": "payment" },
+  { "question": "What is your email address?", "expectedChunk": "contact" }
+]
