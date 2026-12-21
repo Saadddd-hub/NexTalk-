@@ -1,4 +1,4 @@
-# NexTalk demo script (fictional agency: Lumen Lane Studio)
+# NexTalk demo script (WEM Studios, info from wemstudios.in)
 
 Record in Chrome or Edge at about 540 x 960 (9:16 crop). Warm-up first: send one throwaway message so the search index is built, then end that call. Check the Cloudflare dashboard for free Neurons before recording.
 
@@ -8,16 +8,16 @@ The agent always follows this order: it answers your question, then asks **need*
 
 | Turn | You say | Agent does |
 |---|---|---|
-| 1 | "Hi, what are your opening hours?" | Answers Monday to Friday, 9 AM to 6 PM (source: Hours). Asks what you want to build. |
-| 2 | "I need an online shop for my candle business." | Short reply, then asks your budget. |
-| 3 | "About eight thousand dollars." | Short reply (shop starts at 6,000 dollars), then asks your timeline. |
+| 1 | "Hi, how much is your standard website plan?" | Answers 14,999 rupees (source: Website Pricing). Asks what you want to build. |
+| 2 | "I need a website for my candle business." | Short reply, then asks your budget. |
+| 3 | "About twenty thousand rupees." | Short reply, then asks your timeline. |
 | 4 | "I would like to launch in four weeks." | Says goodbye and the call ends by itself. Lead appears as **HOT**. |
 
 ## Call B: BROWSING (just looking, no budget, maybe next year)
 
 | Turn | You say | Agent does |
 |---|---|---|
-| 1 | "Hi, do you do logo design?" | Says it does not (source: Services). Asks what you want to build. |
+| 1 | "Hi, what services do you offer?" | Lists web, mobile, AI and more (source: Services). Asks what you want to build. |
 | 2 | "I am just looking around at ideas for now." | Short reply, then asks your budget. |
 | 3 | "I do not really have a budget yet." | Short reply, then asks your timeline. |
 | 4 | "Maybe next year." | Closes. Lead appears as **BROWSING**. |

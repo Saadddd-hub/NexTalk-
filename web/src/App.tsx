@@ -122,7 +122,7 @@ export function App({ api = realApi, input, output }: Props) {
         <SourcesPanel last={call.last} />
       </main>
 
-      <footer className="foot">Demo with fictional business data. Rebuilt in public. Follow SAAD BUILDS.</footer>
+      <footer className="foot">AI receptionist demo. Business information from wemstudios.in. Rebuilt in public. Follow SAAD BUILDS.</footer>
     </div>
   );
 }

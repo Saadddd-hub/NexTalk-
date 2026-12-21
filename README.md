@@ -1,6 +1,6 @@
 # NexTalk
 
-NexTalk is a personal AI voice agent demo. You speak to a receptionist for a **fictional** web agency (Lumen Lane Studio). It transcribes your speech, answers from a small business file using retrieval (and shows which chunk it used), asks three qualifying questions in order (need, budget, timeline), speaks every reply, and when the call ends it labels the lead **HOT** or **BROWSING** and adds it to a list on the page.
+NexTalk is a personal AI voice agent demo. You speak to a receptionist for WEM Studios, using public information from wemstudios.in (a few facts, such as the hosting currency and opening hours, are not on the site). It transcribes your speech, answers from a small business file using retrieval (and shows which chunk it used), asks three qualifying questions in order (need, budget, timeline), speaks every reply, and when the call ends it labels the lead **HOT** or **BROWSING** and adds it to a list on the page.
 
 All data is made up. Nothing here comes from an employer.
 
