@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { api as realApi, type Api } from "./api";
-import { LeadBadge, LeadsList, SourcesPanel, SpeakingIndicator, Transcript } from "./components";
+import { Brand, SourcesPanel, SpeakingIndicator, Transcript } from "./components";
+import { MicIcon, PhoneIcon, PhoneOffIcon, SendIcon } from "./icons";
 import { createSpeechInput, createSpeechOutput } from "./speech/webSpeech";
 import type { SpeechInput, SpeechOutput } from "./speech/types";
 import { useCall } from "./useCall";
@@ -17,6 +18,7 @@ export function App({ api = realApi, input, output }: Props) {
   const call = useCall({ api, input: speechIn, output: speechOut });
   const [text, setText] = useState("");
   const active = call.phase === "active";
+  const busy = call.status === "thinking";
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,76 +28,101 @@ export function App({ api = realApi, input, output }: Props) {
   };
 
   return (
-    <main className="app">
-      <header className="head">
-        <h1>NexTalk</h1>
-        <SpeakingIndicator status={call.status} />
+    <div className="page">
+      <header className="topbar">
+        <Brand />
+        <a className="topbar-link" href="/admin">
+          Admin
+        </a>
       </header>
 
-      {!speechIn.supported && (
-        <p className="notice" role="alert">
-          Voice input is not available in this browser. Use Chrome or Edge, or type your messages below.
-        </p>
-      )}
-      {!speechOut.supported && <p className="notice">Spoken replies are not available in this browser. Replies show as text.</p>}
-      {call.error && (
-        <p className="error" role="alert">
-          {call.error}
-        </p>
-      )}
+      <main className="layout">
+        <section className="card call" aria-label="Call">
+          {call.phase === "idle" && (
+            <div className="hero">
+              <h1>Talk to our AI receptionist</h1>
+              <p className="lead">
+                Ask about services, pricing, hours and timelines. I will ask three quick questions about your project so the team can follow up.
+              </p>
+              <button type="button" className="btn btn-primary btn-lg" onClick={call.start}>
+                <PhoneIcon /> Start call
+              </button>
+              <p className="muted small">Your browser will ask for microphone access. You can also type.</p>
+            </div>
+          )}
 
-      <section className="panel call" aria-label="Call">
-        {call.phase === "idle" && <p className="muted">Start a call to talk to the Lumen Lane Studio receptionist (a fictional web agency).</p>}
-        {call.phase !== "idle" && <Transcript messages={call.messages} partial={call.partial} />}
-
-        {call.phase === "ended" && call.newLead && (
-          <p className="result">
-            Call ended. Lead labelled <LeadBadge label={call.newLead.label} />: {call.newLead.reason}
-          </p>
-        )}
-
-        <div className="controls">
-          {call.phase !== "active" ? (
-            <button type="button" className="btn btn-primary" onClick={call.start}>
-              {call.phase === "ended" ? "Start a new call" : "Start call"}
-            </button>
-          ) : (
+          {call.phase !== "idle" && (
             <>
+              <div className="call-head">
+                <h1 className="call-title">{call.phase === "ended" ? "Call ended" : "On a call"}</h1>
+                <SpeakingIndicator status={call.status} />
+              </div>
+              <Transcript messages={call.messages} partial={call.partial} />
+            </>
+          )}
+
+          {call.phase === "ended" && (
+            <div className="ended">
+              <p>
+                <strong>Thank you for calling.</strong> Someone from Saad Builds will follow up with you soon.
+              </p>
+              <button type="button" className="btn btn-primary" onClick={call.start} disabled={busy}>
+                <PhoneIcon /> Start a new call
+              </button>
+            </div>
+          )}
+
+          {!speechIn.supported && (
+            <p className="notice" role="alert">
+              Voice input is not available in this browser. Use Chrome or Edge, or type your messages below.
+            </p>
+          )}
+          {!speechOut.supported && <p className="notice">Spoken replies are not available in this browser. Replies show as text.</p>}
+          {call.error && (
+            <p className="error" role="alert">
+              {call.error}
+            </p>
+          )}
+
+          {active && (
+            <div className="controls">
               {speechIn.supported && (
-                <button type="button" className="btn" onClick={call.tapToTalk} disabled={call.status === "thinking"}>
-                  Tap to talk
+                <button type="button" className="btn" onClick={call.tapToTalk} disabled={busy}>
+                  <MicIcon /> Tap to talk
                 </button>
               )}
               <button type="button" className="btn btn-danger" onClick={call.end}>
-                End call
+                <PhoneOffIcon /> End call
               </button>
-            </>
+            </div>
           )}
-        </div>
 
-        <form className="typed" onSubmit={submit}>
-          <label htmlFor="typed-input">Type instead of speaking</label>
-          <div className="row">
-            <input
-              id="typed-input"
-              type="text"
-              value={text}
-              maxLength={500}
-              disabled={!active || call.status === "thinking"}
-              onChange={(e) => setText(e.target.value)}
-              placeholder={active ? "Type a message" : "Start a call first"}
-              autoComplete="off"
-            />
-            <button type="submit" className="btn" disabled={!active || !text.trim() || call.status === "thinking"}>
-              Send
-            </button>
-          </div>
-        </form>
-      </section>
+          {call.phase !== "idle" && (
+          <form className="composer" onSubmit={submit}>
+            <label htmlFor="typed-input">Type instead of speaking</label>
+            <div className="composer-row">
+              <input
+                id="typed-input"
+                type="text"
+                value={text}
+                maxLength={500}
+                disabled={!active || busy}
+                onChange={(e) => setText(e.target.value)}
+                placeholder={active ? "Type a message" : "The call has ended"}
+                autoComplete="off"
+              />
+              <button type="submit" className="btn btn-icon" aria-label="Send message" disabled={!active || !text.trim() || busy}>
+                <SendIcon />
+              </button>
+            </div>
+          </form>
+          )}
+        </section>
 
-      {call.last && <SourcesPanel sources={call.last.sources} retrieval={call.last.retrieval} ms={call.last.ms} />}
-      <LeadsList leads={call.leads} onRefresh={call.refreshLeads} />
-      <footer className="foot">All business data is fictional. Rebuilt in public. Follow SAAD BUILDS.</footer>
-    </main>
+        <SourcesPanel last={call.last} />
+      </main>
+
+      <footer className="foot">Demo with fictional business data. Rebuilt in public. Follow SAAD BUILDS.</footer>
+    </div>
   );
 }
