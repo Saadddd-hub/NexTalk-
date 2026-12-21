@@ -1,0 +1,16 @@
+{
+  "name": "nextalk-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [
+    { "binding": "RATE_KV" },
+    { "binding": "INDEX_KV" }
+  ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "nextalk", "database_id": "local-dev-placeholder" }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173"
+  }
+}
