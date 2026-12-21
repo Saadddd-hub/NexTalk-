@@ -122,3 +122,10 @@ export function toyVector(text: string): number[] {
   const best = keywordSearch(text, chunkMarkdown(BUSINESS_MD))[0];
   return best ? oneHot(best.heading) : HEADINGS.map(() => 0);
 }
+
+/** Logs in through the real route and returns the cookie header value for later requests. */
+export async function adminCookie(app: { fetch: (r: Request, e: Env, c: ExecutionContext) => Promise<Response> }, env: Env) {
+  const res = await app.fetch(post("/api/admin/login", { password: env.ADMIN_PASSWORD }, { "CF-Connecting-IP": "3.3.3.3" }), env, ctx);
+  const sc = res.headers.get("set-cookie") ?? "";
+  return sc.split(";")[0] ?? "";
+}

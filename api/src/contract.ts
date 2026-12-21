@@ -44,7 +44,7 @@ export interface Lead {
 
 export type FinishRequest = ChatRequest;
 export interface FinishResponse {
-  lead: Lead;
+  id: string;
 }
 export interface LeadsResponse {
   leads: Lead[];
