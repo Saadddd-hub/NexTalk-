@@ -4,13 +4,13 @@
   "compatibility_date": "2026-12-01",
   "ai": { "binding": "AI" },
   "kv_namespaces": [
-    { "binding": "RATE_KV" },
-    { "binding": "INDEX_KV" }
+    { "binding": "RATE_KV", "id": "0a163838f6b4459d941251d00fc0a671" },
+    { "binding": "INDEX_KV", "id": "ff0e6d34fd0544eda872124c67ef7d0b" }
   ],
   "d1_databases": [
-    { "binding": "DB", "database_name": "nextalk", "database_id": "local-dev-placeholder" }
+    { "binding": "DB", "database_name": "nextalk", "database_id": "8ab51e2c-f44a-4605-a968-bd8eb641232c" }
   ],
   "vars": {
-    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173"
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173,https://nextalk-web.reach2saadddd.workers.dev"
   }
 }

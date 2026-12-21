@@ -48,7 +48,8 @@ const MAX_ANSWER_CHARS = 300;
 /** Plain speech only: no markdown, no questions (the code appends the only questions), capped length. */
 export function cleanAnswer(raw: string): string {
   const flat = raw.replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
-  const sentences = flat.match(/[^.!?]+[.!?]*/g) ?? [];
+  // Split only where punctuation is followed by a space, so emails and URLs stay intact.
+  const sentences = flat.split(/(?<=[.!?])\s+/);
   const kept = sentences.map((s) => s.trim()).filter((s) => s && !s.endsWith("?"));
   let out = kept.join(" ");
   if (out.length > MAX_ANSWER_CHARS) out = out.slice(0, MAX_ANSWER_CHARS).replace(/\s+\S*$/, "");

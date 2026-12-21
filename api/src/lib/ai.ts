@@ -26,14 +26,21 @@ export interface ChatTurn {
   content: string;
 }
 
-/** Runs a text model and returns the `response` field. In JSON mode the field may already be an object. */
+/**
+ * Runs a text model and returns its text. Some models answer `{ response }`, others (for example granite)
+ * answer OpenAI style `{ choices: [{ message: { content } }] }`. In JSON mode the value may already be an object.
+ */
 export async function runModel(
   ai: Ai,
   model: string,
   messages: ChatTurn[],
   extra: Record<string, unknown> = {},
 ): Promise<unknown> {
-  const out = (await withTimeout(runner(ai).run(model, { messages, ...extra }))) as { response?: unknown };
-  if (out?.response === undefined || out.response === null) throw new Error("unexpected model response");
-  return out.response;
+  const out = (await withTimeout(runner(ai).run(model, { messages, ...extra }))) as {
+    response?: unknown;
+    choices?: { message?: { content?: unknown } }[];
+  };
+  const value = out?.response ?? out?.choices?.[0]?.message?.content;
+  if (value === undefined || value === null) throw new Error("unexpected model response shape");
+  return value;
 }
