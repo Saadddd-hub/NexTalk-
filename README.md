@@ -20,10 +20,13 @@ Details: [spec](docs/spec.md), [API](docs/api.md), [decisions and unverified ite
 ## How to run (Windows, PowerShell)
 You need Node 22 or newer, Git, Chrome or Edge, and a free Cloudflare account (Workers AI has no local simulation, so `wrangler dev` calls Cloudflare remotely).
 
+One Worker serves both the page and the API.
+
 ```powershell
 # one time
 cd api
 npm install
+copy .dev.vars.example .dev.vars   # then edit ADMIN_PASSWORD
 npx wrangler login
 npm run db:init
 
@@ -32,13 +35,20 @@ npm run dev
 ```
 
 ```powershell
-# terminal 2: web on http://localhost:5173
+# terminal 2: web with hot reload on http://localhost:5173 (proxies /api to 8787)
 cd web
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173 in Chrome or Edge, press **Start call**, and allow the microphone. In other browsers (for example Firefox) voice input is off and you type instead.
+Open http://localhost:5173 in Chrome or Edge, press **Start call**, and allow the microphone. Leads are at http://localhost:5173/admin (password from `.dev.vars`).
+
+### Deploy (one Worker: page + API)
+```powershell
+cd api
+npx wrangler secret put ADMIN_PASSWORD
+npm run deploy
+```
 
 ### Tests and checks
 ```powershell
@@ -51,6 +61,6 @@ cd api;  npm run eval      # needs the API running; writes data/eval/results.md
 In Chrome, speech recognition audio is processed by Google's servers. This is fine for the fake data used here.
 
 ## Security
-CORS allowlist (never `*`), rate limit (20 requests per minute per IP on the AI routes), input caps (16 KB body, 500 chars per message, 20 messages), secure headers, parameterised SQL only, React text rendering only, prompt-injection handling with a canary token. `GET /api/leads` has no auth, so add one before any deploy.
+CORS allowlist (never `*`), rate limit (20 requests per minute per IP on the AI routes), input caps (16 KB body, 500 chars per message, 20 messages), secure headers, parameterised SQL only, React text rendering only, prompt-injection handling with a canary token. Leads are admin only: `/admin` signs in with the `ADMIN_PASSWORD` secret (HttpOnly cookie, 5 login attempts per minute).
 
 Rebuilt in public. Follow SAAD BUILDS.
