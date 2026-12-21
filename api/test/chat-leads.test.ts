@@ -15,12 +15,12 @@ type Msg = { role: "user" | "assistant"; content: string; asked?: string | null 
 
 describe("POST /api/chat", () => {
   it("AC5: answers from the Hours chunk, shows sources, appends the need question", async () => {
-    const ai = scriptedAI({ chat: () => "We are open Monday to Friday, 9 AM to 6 PM." });
+    const ai = scriptedAI({ chat: () => "Our team replies to emails within 24 hours." });
     const env = makeEnv(ai);
     const res = await send(env, "/api/chat", { messages: [{ role: "user", content: "What are your opening hours?" }] });
     expect(res.status).toBe(200);
     const body: any = await res.json();
-    expect(body.reply).toContain("9 AM to 6 PM");
+    expect(body.reply).toContain("within 24 hours");
     expect(body.reply.endsWith(QUESTIONS.need)).toBe(true);
     expect(body.asked).toBe("need");
     expect(body.done).toBe(false);
@@ -28,8 +28,8 @@ describe("POST /api/chat", () => {
     expect(typeof body.ms).toBe("number");
     // retrieved text reached the model as data in the user turn, not in the system prompt
     const chatCall = ai.calls.find((c) => c.model.includes("granite"))!;
-    expect(chatCall.input.messages[0].content).not.toContain("9 AM");
-    expect(chatCall.input.messages[1].content).toContain("9 AM");
+    expect(chatCall.input.messages[0].content).not.toContain("24 hours");
+    expect(chatCall.input.messages[1].content).toContain("24 hours");
   });
 
   it("AC6: still answers with the Hours chunk when embeddings fail", async () => {
