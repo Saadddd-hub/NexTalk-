@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { ChatMessage, ChatResponse, Lead } from "../../api/src/contract";
+import { useCallback, useRef, useState } from "react";
+import type { ChatMessage, ChatResponse } from "../../api/src/contract";
 import type { Api } from "./api";
 import type { SpeechInput, SpeechOutput } from "./speech/types";
 
-export const GREETING = "Thanks for calling Lumen Lane Studio. How can I help you today?";
+export const GREETING = "Thanks for calling Saad Builds working with WEM studios. How can I help you today?";
 const MAX_MESSAGES = 20; // same cap as the API
 
 export type Phase = "idle" | "active" | "ended";
@@ -21,8 +21,6 @@ export function useCall({ api, input, output }: CallDeps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [partial, setPartial] = useState("");
   const [last, setLast] = useState<ChatResponse | null>(null);
-  const [leads, setLeads] = useState<Lead[]>([]);
-  const [newLead, setNewLead] = useState<Lead | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   // Refs hold the latest values for callbacks fired by the speech engines.
@@ -43,18 +41,6 @@ export function useCall({ api, input, output }: CallDeps) {
     setPhase(p);
   };
 
-  const refreshLeads = useCallback(async () => {
-    try {
-      setLeads(await api.leads());
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  }, [api]);
-
-  useEffect(() => {
-    void refreshLeads();
-  }, [refreshLeads]);
-
   const finish = useCallback(async () => {
     if (finishedRef.current) return;
     finishedRef.current = true;
@@ -67,9 +53,7 @@ export function useCall({ api, input, output }: CallDeps) {
     if (!history.some((m) => m.role === "user")) return;
     setStatus("thinking");
     try {
-      const lead = await api.finish(history);
-      setNewLead(lead);
-      setLeads((prev) => [lead, ...prev.filter((l) => l.id !== lead.id)].slice(0, 50));
+      await api.finish(history);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -147,7 +131,6 @@ export function useCall({ api, input, output }: CallDeps) {
     callIdRef.current += 1;
     finishedRef.current = false;
     busyRef.current = false;
-    setNewLead(null);
     setLast(null);
     setError(null);
     setPartial("");
@@ -166,5 +149,5 @@ export function useCall({ api, input, output }: CallDeps) {
     listen();
   }, [output, listen]);
 
-  return { phase, status, messages, partial, last, leads, newLead, error, start, end, send, tapToTalk, refreshLeads };
+  return { phase, status, messages, partial, last, error, start, end, send, tapToTalk };
 }
