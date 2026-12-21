@@ -1,7 +1,13 @@
 {
-  "name": "nextalk-api",
+  "name": "nextalk",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  // One Worker: the API under /api/* and the built web app (../web/dist) as static assets.
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
   "ai": { "binding": "AI" },
   "kv_namespaces": [
     { "binding": "RATE_KV", "id": "0a163838f6b4459d941251d00fc0a671" },
@@ -11,6 +17,6 @@
     { "binding": "DB", "database_name": "nextalk", "database_id": "8ab51e2c-f44a-4605-a968-bd8eb641232c" }
   ],
   "vars": {
-    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173,https://nextalk-web.reach2saadddd.workers.dev"
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173"
   }
 }
