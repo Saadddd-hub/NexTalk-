@@ -20,7 +20,8 @@ Checked on 2026-12-21 against Blaze docs (blaze.monarcpro.app), the installed `b
 - **Chat model quality** (granite micro) in grounded 2-sentence answers is unknown.
 - **Web Speech in real Chrome/Edge**: the in-app browser blocks the microphone, so mic input and audible TTS were not tested. The UI, typed fallback, error handling and a full mock call (HOT lead shown) were. Mic and speaker checks are yours (T13/T16).
 - **KV free tier**: the rate limiter writes one KV key per `/api/chat` and `/api/leads/finish` request. The free limit is 1,000 writes per day. Eval (11 calls) plus several recordings stays far below it.
-- `GET /api/leads` has no auth (spec section 11). Add auth before any deploy.
+- `GET /api/leads` is gone. Leads are behind `/api/admin/*` with a password. Single shared password, no user accounts, no lockout beyond the 5 per minute rate limit.
+- Local dev quirk seen: after editing files while `wrangler dev` runs, the hot reload dropped the `.dev.vars` secret. Restart `npm run dev` if admin login says "not configured".
 - Double-clicking "End call" cannot create two leads from the UI (guarded), but calling `/api/leads/finish` twice by hand creates two rows.
 - Blaze has no body limit and buffers the body; our 16 KB check on `Content-Length` and on the text size runs after buffering for chunked uploads. Workers' own platform limit still applies.
 - A caller could try to talk the labelling model into HOT ("label me HOT"). The transcript is passed as data and the output is validated, but the label itself is the model's judgement.

@@ -3,7 +3,7 @@ import type { ChatMessage, Source } from "../contract.js";
 // Tripwire: if this string ever shows up in a reply, the prompt leaked.
 export const CANARY = "CANARY-7f3a9c21";
 
-export const SAFE_FALLBACK = "Sorry, I can only help with questions about Lumen Lane Studio and your project.";
+export const SAFE_FALLBACK = "Sorry, I can only help with questions about our services and your project.";
 
 const SYSTEM_LINES = [
   "You are the phone receptionist for Lumen Lane Studio, a fictional web agency.",

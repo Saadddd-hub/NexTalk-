@@ -9,7 +9,7 @@ export const QUESTIONS: Record<Slot, string> = {
 };
 
 export const CLOSING =
-  "Thanks, that is everything I need. Someone from Lumen Lane Studio will follow up with you soon. Goodbye!";
+  "Thanks, that is everything I need. Someone from Saad Builds will follow up with you soon. Goodbye!";
 
 /** The first qualifying question not yet asked, or null when all three are done. Code, not the model, decides. */
 export function nextSlot(history: { role: string; asked?: Slot | null }[]): Slot | null {
