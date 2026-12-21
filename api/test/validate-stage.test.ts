@@ -91,6 +91,7 @@ describe("prompt helpers (AC10 pieces)", () => {
   });
   it("cleanAnswer strips markdown, drops questions, caps length", () => {
     expect(cleanAnswer("**We open at 9.** Anything else? Sure.")).toBe("We open at 9. Sure.");
+    expect(cleanAnswer("Email hello@lumenlane.example or visit lumenlane.example.")).toBe("Email hello@lumenlane.example or visit lumenlane.example.");
     expect(cleanAnswer("   ")).toBe("");
     expect(cleanAnswer("a ".repeat(400)).length).toBeLessThanOrEqual(300);
   });
