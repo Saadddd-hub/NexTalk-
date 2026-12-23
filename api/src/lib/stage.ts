@@ -1,15 +1,15 @@
+import { PROFILE } from "../generated/profile.js";
 import type { Slot } from "../contract.js";
 
 const ORDER: Slot[] = ["need", "budget", "timeline"];
 
 export const QUESTIONS: Record<Slot, string> = {
-  need: "What kind of website or project are you looking to build?",
-  budget: "Roughly what budget do you have in mind?",
-  timeline: "And when would you like it to launch?",
+  need: PROFILE.question_need,
+  budget: PROFILE.question_budget,
+  timeline: PROFILE.question_timeline,
 };
 
-export const CLOSING =
-  "Thanks, that is everything I need. Someone from Saad Builds will follow up with you soon. Goodbye!";
+export const CLOSING = PROFILE.closing;
 
 /** The first qualifying question not yet asked, or null when all three are done. Code, not the model, decides. */
 export function nextSlot(history: { role: string; asked?: Slot | null }[]): Slot | null {

@@ -31,24 +31,17 @@ export interface ChatResponse {
   ms: number;
 }
 
-export interface Lead {
-  id: string;
-  created_at: string;
+/** What a business owner would see after a call. It goes back to the caller only and is never stored. */
+export interface LeadCard {
   label: Label;
-  name: string | null;
   need: string;
   budget: string;
   timeline: string;
   reason: string;
 }
 
-export type FinishRequest = ChatRequest;
-export interface FinishResponse {
-  id: string;
-}
-export interface LeadsResponse {
-  leads: Lead[];
-}
+export type LabelRequest = ChatRequest;
+export type LabelResponse = LeadCard;
 export interface ErrorBody {
   error: string;
 }
@@ -58,5 +51,4 @@ export const LIMITS = {
   maxMessageChars: 500,
   maxMessages: 20,
   maxFieldChars: 200,
-  maxLeads: 50,
 } as const;

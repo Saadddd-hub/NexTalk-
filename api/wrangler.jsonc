@@ -10,13 +10,19 @@
   },
   "ai": { "binding": "AI" },
   "kv_namespaces": [
-    { "binding": "RATE_KV", "id": "0a163838f6b4459d941251d00fc0a671" },
     { "binding": "INDEX_KV", "id": "ff0e6d34fd0544eda872124c67ef7d0b" }
   ],
+  // Per visitor: 20 requests a minute on the AI routes. Does not use KV, so it cannot run out of KV writes.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
+  ],
+  // Holds one number per day (the usage counter). No caller data is ever written.
   "d1_databases": [
     { "binding": "DB", "database_name": "nextalk", "database_id": "8ab51e2c-f44a-4605-a968-bd8eb641232c" }
   ],
   "vars": {
-    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173"
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173",
+    // Whole site, per day. One full call costs about 23 units, so 2000 is roughly 85 calls. See api/src/lib/limits.ts.
+    "DAILY_UNITS": "2000"
   }
 }

@@ -1,6 +1,4 @@
 import { DatabaseSync } from "node:sqlite";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { Env } from "../src/types/env.js";
 import { chunkMarkdown } from "../src/lib/chunk.js";
 import { keywordSearch } from "../src/lib/keyword.js";
@@ -26,7 +24,6 @@ export function fakeKV(): KVNamespace & { store: Map<string, string> } {
 /** Real SQLite (node:sqlite) behind the small slice of the D1 API that we use. */
 export function fakeD1(): D1Database {
   const db = new DatabaseSync(":memory:");
-  db.exec(readFileSync(join(process.cwd(), "schema.sql"), { encoding: "utf8" }));
   const d1 = {
     prepare(sql: string) {
       let params: unknown[] = [];
@@ -48,6 +45,9 @@ export function fakeD1(): D1Database {
       };
       return stmt;
     },
+    async batch(stmts: { all(): Promise<unknown> }[]) {
+      return Promise.all(stmts.map((s) => s.all()));
+    },
   };
   return d1 as unknown as D1Database;
 }
@@ -66,8 +66,20 @@ export function fakeAI(handler: AiHandler): Ai & { calls: { model: string; input
   return ai as unknown as Ai & { calls: { model: string; input: any }[] };
 }
 
+/** Same contract as the Cloudflare binding: `limit` successes per key. */
+export function fakeLimiter(limit = 20): RateLimit {
+  const seen = new Map<string, number>();
+  return {
+    async limit({ key }: { key: string }) {
+      const n = (seen.get(key) ?? 0) + 1;
+      seen.set(key, n);
+      return { success: n <= limit };
+    },
+  } as RateLimit;
+}
+
 export function makeEnv(ai: Ai, overrides: Partial<Env> = {}): Env {
-  return { AI: ai, RATE_KV: fakeKV(), INDEX_KV: fakeKV(), DB: fakeD1(), ...overrides };
+  return { AI: ai, RATE_LIMITER: fakeLimiter(), INDEX_KV: fakeKV(), DB: fakeD1(), ...overrides };
 }
 
 export const ctx = {
@@ -105,7 +117,6 @@ export function scriptedAI(opts: {
 
 export const validLabel = (over: Record<string, unknown> = {}) => ({
   label: "HOT",
-  name: "Sam",
   need: "online shop",
   budget: "8000 dollars",
   timeline: "4 weeks",
@@ -121,11 +132,4 @@ export function toyVector(text: string): number[] {
   if (head) return oneHot(head);
   const best = keywordSearch(text, chunkMarkdown(BUSINESS_MD))[0];
   return best ? oneHot(best.heading) : HEADINGS.map(() => 0);
-}
-
-/** Logs in through the real route and returns the cookie header value for later requests. */
-export async function adminCookie(app: { fetch: (r: Request, e: Env, c: ExecutionContext) => Promise<Response> }, env: Env) {
-  const res = await app.fetch(post("/api/admin/login", { password: env.ADMIN_PASSWORD }, { "CF-Connecting-IP": "3.3.3.3" }), env, ctx);
-  const sc = res.headers.get("set-cookie") ?? "";
-  return sc.split(";")[0] ?? "";
 }

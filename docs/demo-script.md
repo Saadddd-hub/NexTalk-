@@ -11,7 +11,7 @@ The agent always follows this order: it answers your question, then asks **need*
 | 1 | "Hi, what are your opening hours?" | Answers Monday to Friday, 9 AM to 6 PM (source: Hours). Asks what you want to build. |
 | 2 | "I need an online shop for my candle business." | Short reply, then asks your budget. |
 | 3 | "About eight thousand dollars." | Short reply (shop starts at 6,000 dollars), then asks your timeline. |
-| 4 | "I would like to launch in four weeks." | Says goodbye and the call ends by itself. Lead appears as **HOT**. |
+| 4 | "I would like to launch in four weeks." | Says goodbye and the call ends by itself. Result card shows **HOT**. |
 
 ## Call B: BROWSING (just looking, no budget, maybe next year)
 
@@ -20,16 +20,15 @@ The agent always follows this order: it answers your question, then asks **need*
 | 1 | "Hi, do you do logo design?" | Says it does not (source: Services). Asks what you want to build. |
 | 2 | "I am just looking around at ideas for now." | Short reply, then asks your budget. |
 | 3 | "I do not really have a budget yet." | Short reply, then asks your timeline. |
-| 4 | "Maybe next year." | Closes. Lead appears as **BROWSING**. |
+| 4 | "Maybe next year." | Closes. Result card shows **BROWSING**. |
 
 If the microphone misbehaves, type the same lines in the text box. Both calls work the same way.
 
 ## Shot list (9:16)
-1. Empty page, press Start call. Greeting is spoken and shown.
-2. Say the first line. Show the live partial transcript turning final.
-3. Cut to the **Answer source** panel: the used chunk is highlighted, with the search type and reply time.
-4. The budget question and the timeline question being asked (point at the transcript).
-5. The speaking indicator animating while the agent talks.
-6. Call A ends: the lead card turns **HOT** in the Leads list.
-7. Start a new call, run Call B, the second lead appears as **BROWSING**.
-8. End card: the eval numbers from `data/eval/results.md` and "Rebuilt in public. Follow SAAD BUILDS."
+1. Home screen, press Start call. Greeting is spoken and shown.
+2. Say the first line. Show the large Listening and Speaking states.
+3. Open "Looked up in" under the conversation.
+4. The budget and timeline questions being asked.
+5. Call A ends: the card shows **HOT**, with "Want this for your business?".
+6. Press Call again, run Call B, the card shows **BROWSING**.
+7. End card: the eval numbers from `data/eval/results.md` and "Rebuilt in public. Follow SAAD BUILDS."

@@ -16,10 +16,9 @@ const ratio = (a: string, b: string) => {
 
 describe("AC12 contrast (WCAG AA, 4.5:1)", () => {
   const pairs: [string, string][] = [
-    ["ink", "bg"], ["ink", "surface"], ["ink", "surface-2"], ["ink-2", "bg"], ["ink-2", "surface"], ["ink-2", "surface-2"],
-    ["brand-ink", "brand"], ["brand-ink", "brand-hover"], ["brand", "surface"], ["brand", "brand-soft"], ["ink", "brand-soft"],
-    ["hot-ink", "hot-bg"], ["browse-ink", "browse-bg"], ["danger", "danger-soft"], ["danger", "surface"],
-    ["notice-ink", "notice-bg"], ["ink-2", "bg"],
+    ["ink", "bg"], ["ink", "surface-2"], ["ink-2", "bg"], ["ink-2", "surface-2"],
+    ["brand-ink", "brand"], ["brand-ink", "brand-hover"], ["brand", "surface"], ["brand", "surface-2"], ["stage-2", "brand"],
+    ["brand-ink", "danger"], ["hot-ink", "hot-bg"], ["browse-ink", "browse-bg"], ["danger", "danger-soft"], ["notice-ink", "notice-bg"],
   ];
   for (const [fg, bg] of pairs) {
     it(`${fg} on ${bg}`, () => {
@@ -36,7 +35,7 @@ describe("security greps", () => {
     expect(files.length).toBeGreaterThan(5);
     for (const f of files) expect(sources[f]).not.toContain("dangerouslySetInnerHTML");
   });
-  it("the call page never fetches the admin leads", () => {
-    for (const f of ["../src/App.tsx", "../src/useCall.ts"]) expect(sources[f]).not.toMatch(/api\/admin|adminApi/);
+  it("the page keeps nothing about the caller in the browser", () => {
+    for (const f of Object.keys(sources)) expect(sources[f]).not.toMatch(/localStorage|sessionStorage|document\.cookie/);
   });
 });

@@ -1,9 +1,9 @@
 export interface Env {
   AI: Ai;
-  RATE_KV: KVNamespace;
   INDEX_KV: KVNamespace;
+  /** Only the daily usage counter. */
   DB: D1Database;
-  /** Secret (wrangler secret put ADMIN_PASSWORD). Without it every admin route answers 503. */
-  ADMIN_PASSWORD?: string;
+  RATE_LIMITER: RateLimit;
   ALLOWED_ORIGINS?: string;
+  DAILY_UNITS?: string;
 }

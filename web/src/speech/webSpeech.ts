@@ -34,14 +34,17 @@ export function createSpeechInput(win: SpeechWindow = window as unknown as Speec
     supported: Boolean(Ctor),
     start(onPartial, onFinal, onError) {
       if (!Ctor) return onError("unsupported");
-      rec?.abort();
+      const old = rec;
       const r = new Ctor();
       rec = r;
+      old?.abort();
       r.lang = "en-US";
       r.interimResults = true;
       r.continuous = false;
       let delivered = false;
+      // A replaced or stopped recogniser can still fire late events; ignore them.
       r.onresult = (e) => {
+        if (rec !== r) return;
         let interim = "";
         for (let i = e.resultIndex; i < e.results.length; i++) {
           const res = e.results[i]!;
@@ -55,36 +58,47 @@ export function createSpeechInput(win: SpeechWindow = window as unknown as Speec
         onPartial(interim);
       };
       r.onerror = (e) => {
+        if (rec !== r) return;
         delivered = true; // an error already reported the problem; onend must not report silence as well
         onError(e.error);
       };
       r.onend = () => {
-        if (!delivered) onError("no-speech");
+        if (rec === r && !delivered) onError("no-speech");
       };
       r.start();
     },
     stop() {
-      rec?.abort();
+      const old = rec;
       rec = null;
+      old?.abort();
     },
   };
 }
 
 export function createSpeechOutput(win: SpeechWindow = window as unknown as SpeechWindow): SpeechOutput {
   const synth = win.speechSynthesis;
+  let current: SpeechSynthesisUtterance | null = null; // also keeps Chrome from dropping the end event
   return {
     supported: Boolean(synth) && typeof SpeechSynthesisUtterance !== "undefined",
     speak(text, { onStart, onEnd }) {
       if (!synth) return onEnd?.();
+      current = null;
       synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-US";
-      u.onstart = () => onStart?.();
-      u.onend = () => onEnd?.();
-      u.onerror = () => onEnd?.();
+      current = u;
+      const end = () => {
+        if (current !== u) return; // cancelled or replaced
+        current = null;
+        onEnd?.();
+      };
+      u.onstart = () => current === u && onStart?.();
+      u.onend = end;
+      u.onerror = end;
       synth.speak(u);
     },
     cancel() {
+      current = null;
       synth?.cancel();
     },
   };

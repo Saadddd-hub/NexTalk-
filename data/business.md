@@ -1,3 +1,15 @@
+---
+name: Lumen Lane Studio
+description: a fictional web agency
+greeting: Thanks for calling Lumen Lane Studio. How can I help you today?
+question_need: What kind of website or project are you looking to build?
+question_budget: Roughly what budget do you have in mind?
+question_timeline: And when would you like it to launch?
+closing: Thanks, that is everything I need. Goodbye!
+try_1: How much does an online shop cost?
+try_2: What are your opening hours?
+try_3: Can you rush a project?
+---
 # Lumen Lane Studio (FICTIONAL business for the NexTalk demo)
 
 This file is made-up sample data. Lumen Lane Studio does not exist. All names, prices and hours are invented.

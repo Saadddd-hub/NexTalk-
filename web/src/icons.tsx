@@ -23,20 +23,9 @@ export const SendIcon = () => (
     <path d="m12 14 8-10" />
   </svg>
 );
-export const RefreshIcon = () => (
+export const MicOffIcon = () => (
   <svg {...base}>
-    <path d="M20 11a8 8 0 0 0-14.5-4M4 13a8 8 0 0 0 14.5 4M4 4v4h4M20 20v-4h-4" />
-  </svg>
-);
-export const LockIcon = () => (
-  <svg {...base}>
-    <rect x="5" y="11" width="14" height="9" rx="2" />
-    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-  </svg>
-);
-export const LogoutIcon = () => (
-  <svg {...base}>
-    <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" />
+    <path d="M9 5.5A3 3 0 0 1 15 6v5m-1.2 2.4A3 3 0 0 1 9 11V9M5 11a7 7 0 0 0 11 5.7M19 11a7 7 0 0 1-.5 2.6M12 18v3M4 3l16 18" />
   </svg>
 );
 

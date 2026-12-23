@@ -7,5 +7,6 @@ export interface SpeechInput {
 export interface SpeechOutput {
   supported: boolean;
   speak(text: string, handlers: { onStart?: () => void; onEnd?: () => void }): void;
+  /** Stops talking. onEnd is not called for a cancelled line. */
   cancel(): void;
 }

@@ -1,6 +1,7 @@
 import { BlazeError, type BlazeApp, type Handler } from "blazefw";
 import type { ChatResponse } from "../contract.js";
 import { runModel } from "../lib/ai.js";
+import { COST, spend } from "../lib/limits.js";
 import { MODELS } from "../lib/models.js";
 import { cleanAnswer, leaksPrompt, SAFE_FALLBACK, systemPrompt, userTurn } from "../lib/prompt.js";
 import { retrieve } from "../lib/retrieve.js";
@@ -21,6 +22,7 @@ export function registerChat(app: BlazeApp<Env>, limiter: Handler<Env>): void {
       return;
     }
 
+    await spend(req.env, COST.chat);
     const query = messages[messages.length - 1]!.content;
     const { sources, retrieval } = await retrieve(req.env, query);
     const raw = await runModel(
