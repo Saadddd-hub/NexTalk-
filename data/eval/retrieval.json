@@ -1,7 +1,7 @@
 [
   { "question": "What are your opening hours?", "expectedChunk": "hours" },
-  { "question": "How much does a business plus website cost?", "expectedChunk": "website-pricing" },
-  { "question": "How many reels are in the social media plans?", "expectedChunk": "social-media-pricing" },
-  { "question": "How much is hosting?", "expectedChunk": "hosting-and-cloud-pricing" },
-  { "question": "What is your phone number?", "expectedChunk": "contact" }
+  { "question": "How much does an online shop cost?", "expectedChunk": "pricing" },
+  { "question": "How long does a brochure website take to build?", "expectedChunk": "process-and-timelines" },
+  { "question": "Do you accept credit cards and what is the deposit?", "expectedChunk": "payment" },
+  { "question": "What is your email address?", "expectedChunk": "contact" }
 ]

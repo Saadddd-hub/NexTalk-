@@ -1,3 +1,5 @@
+> Historical V1 plan. The admin page and saved leads described here were removed; see PRODUCT.md.
+
 # Implementation Plan: NexTalk V1
 
 Source spec: docs/spec.md (approved: fictional web agency, Chrome/Edge, AI calls run on Saad's laptop)

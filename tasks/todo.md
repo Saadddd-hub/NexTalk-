@@ -1,3 +1,5 @@
+> Historical V1 plan. The admin page and saved leads described here were removed; see PRODUCT.md.
+
 # NexTalk V1 task list
 Legend: [C] = Claude does it here, [S] = Saad runs it on laptop. Tests first for logic.
 

@@ -4,10 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node ../api/scripts/gen-business.mjs",
     "dev": "vite",
+    "prebuild": "node ../api/scripts/gen-business.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "pretest": "node ../api/scripts/gen-business.mjs",
     "test": "vitest run",
+    "pretypecheck": "node ../api/scripts/gen-business.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -29,11 +29,10 @@ describe("chunkMarkdown", () => {
     expect(chunkMarkdown(md)).toEqual(chunkMarkdown(md));
   });
 
-  it("real business file gives named chunks of at most 120 words", () => {
+  it("real business file gives 8 chunks of at most 120 words", () => {
     const chunks = chunkMarkdown(BUSINESS_MD);
     expect(chunks.map((c) => c.id)).toEqual([
-      "about", "services", "website-pricing", "social-media-pricing", "social-media-pricing-2",
-      "hosting-and-cloud-pricing", "custom-quotes", "hours", "portfolio", "careers", "contact",
+      "about", "services", "pricing", "hours", "process-and-timelines", "payment", "faqs", "contact",
     ]);
     for (const c of chunks) expect(c.text.split(/\s+/).length).toBeLessThanOrEqual(120);
   });

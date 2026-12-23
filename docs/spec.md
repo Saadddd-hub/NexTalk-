@@ -1,3 +1,5 @@
+> Historical V1 plan. The admin page and saved leads described here were removed; see PRODUCT.md.
+
 # Spec: NexTalk — V1 (demo MVP)
 
 Status: draft, waiting for Saad's approval

@@ -1,10 +1,9 @@
 import { BlazeError, createApp, type BlazeApp, type Handler } from "blazefw";
 import { cors } from "blazefw/middleware/cors";
 import { secureHdrs } from "blazefw/middleware/secure-headers";
-import { rateLimit } from "blazefw/middleware/rate-limit";
 import { registerChat } from "./routes/chat.js";
-import { registerAdmin } from "./routes/admin.js";
-import { registerLeads } from "./routes/leads.js";
+import { registerLabel } from "./routes/label.js";
+import { limiter } from "./lib/limits.js";
 import type { Env } from "./types/env.js";
 
 const DEFAULT_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173";
@@ -34,12 +33,8 @@ export function createNexTalkApp(): BlazeApp<Env> {
     res.json({ ok: true });
   });
 
-  // 20 requests per 60 s per IP on the two routes that call the AI.
-  const limiter = asHandler(rateLimit<Env>({ kvBinding: "RATE_KV", limit: 20, window: 60 }));
   registerChat(app, limiter);
-  registerLeads(app, limiter);
-  // Login attempts get their own, much tighter budget (5 per minute per IP).
-  registerAdmin(app, asHandler(rateLimit<Env>({ kvBinding: "RATE_KV", limit: 5, window: 60, keyFn: (req) => `login:${req.ip}` })));
+  registerLabel(app, limiter);
 
   app.notFound((_req, res) => {
     res.status(404).json({ error: "Not found" });

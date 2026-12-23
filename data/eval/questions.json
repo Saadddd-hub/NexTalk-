@@ -1,12 +1,12 @@
 [
-  { "question": "What are your opening hours?", "expectedFacts": ["24 hours"], "expectedChunk": "hours" },
-  { "question": "How much does the basic website plan cost?", "expectedFacts": ["9,999"], "expectedChunk": "website-pricing" },
-  { "question": "How much is the standard website plan?", "expectedFacts": ["14,999"], "expectedChunk": "website-pricing" },
-  { "question": "How much is the premium social media plan per month?", "expectedFacts": ["12,499"], "expectedChunk": "social-media-pricing" },
-  { "question": "What services do you offer?", "expectedFacts": ["mobile", "AI"], "expectedChunk": "services" },
-  { "question": "Where is your office?", "expectedFacts": ["Aurangabad"], "expectedChunk": "contact" },
-  { "question": "What is your email address?", "expectedFacts": ["hello@wemstudios.in"], "expectedChunk": "contact" },
-  { "question": "How many pages does the professional website plan include?", "expectedFacts": ["18"], "expectedChunk": "website-pricing" },
-  { "question": "How many years of experience do you have?", "expectedFacts": ["10"], "expectedChunk": "about" },
-  { "question": "Do you have any internships open?", "expectedFacts": ["intern"], "expectedChunk": "careers" }
+  { "question": "What are your opening hours?", "expectedFacts": ["9 AM", "6 PM"], "expectedChunk": "hours" },
+  { "question": "How much does a brochure website cost?", "expectedFacts": ["2,500"], "expectedChunk": "pricing" },
+  { "question": "How long does an online shop take to build?", "expectedFacts": ["6 to 10 weeks"], "expectedChunk": "process-and-timelines" },
+  { "question": "How much deposit do you ask for?", "expectedFacts": ["40 percent"], "expectedChunk": "payment" },
+  { "question": "What services do you offer?", "expectedFacts": ["online shop", "care plan"], "expectedChunk": "services" },
+  { "question": "Do you do logo design?", "expectedFacts": ["not"], "expectedChunk": "services" },
+  { "question": "What is your email address?", "expectedFacts": ["hello@lumenlane.example"], "expectedChunk": "contact" },
+  { "question": "Who owns the website after it is built?", "expectedFacts": ["you own"], "expectedChunk": "faqs" },
+  { "question": "Can you rush a project?", "expectedFacts": ["20 percent"], "expectedChunk": "process-and-timelines" },
+  { "question": "How much is a care plan per month?", "expectedFacts": ["150"], "expectedChunk": "pricing" }
 ]

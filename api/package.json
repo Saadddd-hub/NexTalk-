@@ -10,7 +10,6 @@
     "pretest": "node scripts/gen-business.mjs",
     "typecheck": "tsc --noEmit",
     "pretypecheck": "node scripts/gen-business.mjs",
-    "db:init": "wrangler d1 execute nextalk --local --file schema.sql",
     "eval": "node scripts/eval.ts",
     "deploy": "npm --prefix ../web run build && wrangler deploy"
   },
